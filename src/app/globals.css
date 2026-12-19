@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-deva: "Noto Serif Devanagari", "Mangal", serif;
+
+  --color-ivory: #faf6f0;
+  --color-parchment: #f3ece1;
+  --color-sand: #e8dccb;
+  --color-border-warm: #dfd2be;
+  --color-ink: #231a14;
+  --color-ink-soft: #4e3f34;
+  --color-muted: #766253;
+  --color-kumkum: #9b2c25;
+  --color-kumkum-dark: #7a201b;
+  --color-saffron: #c56b1f;
+  --color-saffron-soft: #f6e7d4;
+  --color-gold: #b48a3e;
+  --color-gold-light: #e7d5ad;
+  --color-forest: #2f523a;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #faf6f0;
+  color: #231a14;
+}
+
+body {
+  background-color: #faf6f0;
+  color: #231a14;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Subtle traditional manuscript hairline pattern */
+.heritage-pattern {
+  background-image: radial-gradient(rgba(180, 138, 62, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.temple-border {
+  border-color: #e5d8c5;
+}
+
+/* Gentle reveal animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s ease-out both;
+}
+
+/* Hide scrollbars cleanly where used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
