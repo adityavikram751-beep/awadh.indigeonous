@@ -10,7 +10,6 @@ import { useStore } from "@/context/StoreContext";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/temples", label: "Temples" },
-  { href: "/live", label: "Live Darshan", isLive: true },
   { href: "/events", label: "Events" },
   { href: "/blog", label: "Blog" },
   { href: "/shop", label: "Shop" },
@@ -57,22 +56,22 @@ export function Navbar() {
             : "bg-[#FAF6F0]/92 backdrop-blur-sm border-[#E8DCCB]"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <BrandMark className="w-9 h-9 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:scale-105" />
+          <Link href="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
+            <BrandMark className="w-8 h-8 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:scale-105 shrink-0" />
             <div className="flex flex-col leading-none">
-              <span className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#231A14]">
+              <span className="font-serif text-lg sm:text-2xl font-semibold tracking-tight text-[#231A14]">
                 Awadh
               </span>
-              <span className="text-[11px] tracking-[0.14em] uppercase text-[#9B2C25] mt-1 font-medium">
+              <span className="text-[9.5px] sm:text-[11px] tracking-[0.12em] uppercase text-[#9B2C25] mt-0.5 sm:mt-1 font-medium whitespace-nowrap">
                 अवध • Hindigenous
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-6" aria-label="Main navigation">
+          <nav className="hidden lg:flex items-center gap-7" aria-label="Main navigation">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
@@ -83,12 +82,6 @@ export function Navbar() {
                     active ? "text-[#9B2C25]" : "text-[#4E3F34] hover:text-[#231A14]"
                   }`}
                 >
-                  {link.isLive && (
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600" />
-                    </span>
-                  )}
                   {link.label}
                   {active && (
                     <span className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#9B2C25] rounded-full" />
@@ -140,9 +133,6 @@ export function Navbar() {
                         : "text-[#4E3F34] hover:bg-[#F3ECE1]/60 hover:text-[#231A14]"
                     }`}
                   >
-                    {link.isLive && (
-                      <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
-                    )}
                     {link.label}
                   </Link>
                 );

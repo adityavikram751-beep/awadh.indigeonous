@@ -34,7 +34,7 @@ export function CartDrawer() {
       />
 
       {/* Drawer panel */}
-      <aside className="relative w-full max-w-md bg-[#FAF6F0] h-full shadow-2xl border-l border-[#DFD2BE] flex flex-col animate-fade-up">
+      <aside className="relative w-full sm:max-w-md bg-[#FAF6F0] h-full shadow-2xl border-l border-[#DFD2BE] flex flex-col animate-fade-up">
         {/* Header */}
         <div className="px-6 py-5 border-b border-[#E8DCCB] flex items-center justify-between bg-[#F3ECE1]/60">
           <div>

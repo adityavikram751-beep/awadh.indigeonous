@@ -10,12 +10,10 @@ import {
   Truck,
   HeartHandshake,
   Quote,
-  Play,
-  Radio,
-  ExternalLink,
 } from "lucide-react";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { HomeTemplesSection } from "@/components/HomeTemplesSection";
+import { HomeVideosSection } from "@/components/HomeVideosSection";
 import { EventCard } from "@/components/EventCard";
 import { ProductCard } from "@/components/ProductCard";
 import { BlogCard } from "@/components/BlogCard";
@@ -23,13 +21,11 @@ import { NewsletterBanner } from "@/components/NewsletterBanner";
 import { events } from "@/data/events";
 import { products } from "@/data/products";
 import { blogPosts } from "@/data/blogs";
-import { sacredVideos } from "@/data/videos";
 
 export default function HomePage() {
   const featuredEvents = events.slice(0, 3);
   const featuredProducts = products.slice(0, 4);
   const featuredBlogs = blogPosts.slice(0, 3);
-  const previewVideos = sacredVideos.slice(0, 3);
 
   return (
     <div className="bg-[#FAF6F0]">
@@ -160,91 +156,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* LIVE DARSHAN & DEVOTIONAL VIDEOS SECTION */}
-      <section className="bg-[#1E1611] text-[#FAF6F0] border-y border-[#3A2C23] py-20 sm:py-24 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 heritage-pattern pointer-events-none" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/90 text-white text-[11px] font-bold tracking-wider uppercase mb-3">
-                <Radio className="w-3.5 h-3.5 animate-pulse" />
-                Live Darshan &amp; Sacred Videos
-              </div>
-              <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-[1.08]">
-                Daily Darshan, Aarti &amp; Bhajans
-              </h2>
-              <p className="text-sm sm:text-base text-[#D9CBB7] mt-3 leading-relaxed">
-                Watch official Shri Ram Lalla Ayodhya broadcasts live, Saryu Ghat evening aarti,
-                Hanuman Chalisa, Ram Stuti, and Maha Mrityunjaya chants from home.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <a
-                href="https://www.youtube.com/@DoordarshanNational/streams"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-colors"
-              >
-                Live Ayodhya Stream
-                <ExternalLink className="w-4 h-4" />
-              </a>
-              <Link
-                href="/live"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[#E7D5AD]/50 text-[#FAF6F0] hover:bg-[#FAF6F0]/10 text-sm font-semibold transition-colors"
-              >
-                Open Video Theater
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {previewVideos.map((vid) => (
-              <Link
-                key={vid.id}
-                href="/live"
-                className="group rounded-2xl overflow-hidden bg-[#2A2019] border border-[#3E3026] hover:border-[#E7D5AD]/60 transition-all duration-300"
-              >
-                <div className="relative aspect-video overflow-hidden">
-                  <img
-                    src={vid.thumbnail}
-                    alt={vid.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-[#1E1611]/35 group-hover:bg-[#1E1611]/50 flex items-center justify-center transition-colors">
-                    <div className="w-12 h-12 rounded-full bg-[#C56B1F] text-white flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
-                      <Play className="w-5 h-5 fill-white ml-0.5" />
-                    </div>
-                  </div>
-                  <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#1E1611]/85 text-[#FAF6F0] text-[11px]">
-                    {vid.duration}
-                  </span>
-                </div>
-                <div className="p-5">
-                  <p className="font-deva text-xs text-[#E7D5AD] mb-1">{vid.hindiTitle}</p>
-                  <h3 className="font-serif text-xl font-semibold text-[#FAF6F0] group-hover:text-[#E7D5AD] transition-colors">
-                    {vid.title}
-                  </h3>
-                  <p className="text-xs text-[#C9B8A3] mt-1">{vid.artist}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* LIVE DARSHAN BUTTON & EMBEDDED VIDEO SECTION */}
+      <HomeVideosSection />
 
       {/* SACRED DAILY CHAUPAI & FESTIVAL CALENDAR */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Sacred Verse */}
-          <div className="lg:col-span-5 rounded-3xl bg-[#F3ECE1] border border-[#E5D8C5] p-8 sm:p-10 flex flex-col justify-center">
+          <div className="lg:col-span-5 rounded-3xl bg-[#F3ECE1] border border-[#E5D8C5] p-6 sm:p-10 flex flex-col justify-center">
             <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#9B2C25] mb-3">
               आज का पावन विचार • Daily Verse
             </p>
-            <p className="font-deva text-2xl sm:text-3xl text-[#231A14] leading-relaxed font-medium">
+            <p className="font-deva text-xl sm:text-2xl md:text-3xl text-[#231A14] leading-relaxed font-medium">
               “परहित सरिस धर्म नहिं भाई।<br />पर पीड़ा सम नहिं अधमाई॥”
             </p>
-            <p className="font-serif text-lg italic text-[#614F42] mt-4 leading-relaxed">
+            <p className="font-serif text-base sm:text-lg italic text-[#614F42] mt-4 leading-relaxed">
               There is no dharma greater than serving the wellbeing of others, and no harm
               deeper than causing pain to another soul.
             </p>
@@ -254,11 +180,11 @@ export default function HomePage() {
           </div>
 
           {/* Annual Awadh Festival Calendar */}
-          <div className="lg:col-span-7 rounded-3xl bg-white border border-[#E5D8C5] p-8 sm:p-10">
+          <div className="lg:col-span-7 rounded-3xl bg-white border border-[#E5D8C5] p-6 sm:p-10">
             <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#9B2C25] mb-2">
               वार्षिक पर्व पंचांग • Sacred Calendar
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#231A14] mb-6">
+            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold text-[#231A14] mb-6">
               Key Festivals Celebrated Across Awadh
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -272,13 +198,13 @@ export default function HomePage() {
               ].map((fest) => (
                 <div
                   key={fest.name}
-                  className="p-4 rounded-xl bg-[#FAF6F0] border border-[#E5D8C5] flex items-center justify-between gap-3"
+                  className="p-4 rounded-xl bg-[#FAF6F0] border border-[#E5D8C5] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3"
                 >
-                  <div>
-                    <p className="text-sm font-semibold text-[#231A14]">{fest.name}</p>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-[#231A14] leading-snug">{fest.name}</p>
                     <p className="text-xs text-[#766253] mt-0.5">{fest.place}</p>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-[#F6E7D4] text-[#9B2C25] text-[11px] font-semibold whitespace-nowrap">
+                  <span className="px-2.5 py-1 rounded-full bg-[#F6E7D4] text-[#9B2C25] text-[11px] font-semibold whitespace-nowrap w-fit">
                     {fest.month}
                   </span>
                 </div>

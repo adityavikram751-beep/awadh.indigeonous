@@ -48,7 +48,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
             alt={product.name}
             className="w-full h-full object-cover"
           />
-          <div className="absolute top-4 left-4 flex gap-2">
+          <div className="absolute top-3 left-3 sm:top-4 sm:left-4 flex flex-wrap gap-2">
             {product.badge && (
               <span className="px-3 py-1 rounded-full bg-[#231A14]/90 text-[#FAF6F0] text-[11px] font-semibold uppercase tracking-wider">
                 {product.badge}

@@ -53,7 +53,7 @@ export function NewsletterBanner() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email address"
-                className="px-5 py-3.5 rounded-full bg-[#FAF6F0] text-[#231A14] placeholder:text-[#766253] text-sm min-w-[260px] sm:min-w-[300px] focus:outline-none focus:ring-2 focus:ring-[#E7D5AD]"
+                className="px-5 py-3.5 rounded-full bg-[#FAF6F0] text-[#231A14] placeholder:text-[#766253] text-sm w-full sm:w-auto sm:min-w-[280px] focus:outline-none focus:ring-2 focus:ring-[#E7D5AD]"
               />
               <button
                 type="submit"
