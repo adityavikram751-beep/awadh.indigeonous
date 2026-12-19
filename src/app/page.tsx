@@ -32,8 +32,8 @@ export default function HomePage() {
       {/* SLIDING HERO BANNER CAROUSEL */}
       <HeroCarousel />
 
-      {/* DAILY AWADH SPIRITUAL GUIDE STRIP */}
-      <section className="bg-[#F3ECE1] border-b border-[#E5D8C5]">
+      {/* DAILY AWADH SPIRITUAL GUIDE STRIP — hidden on mobile view */}
+      <section className="hidden md:block bg-[#F3ECE1] border-b border-[#E5D8C5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-[#DFD2BE]">
             <div className="flex items-center gap-3.5 pt-1 sm:pt-0">
