@@ -280,7 +280,7 @@ export default function HomePage() {
           <div className="mt-12 pt-8 border-t border-[#DFD2BE] grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm text-[#4E3F34]">
             <div className="flex items-center gap-3">
               <Truck className="w-5 h-5 text-[#9B2C25] shrink-0" />
-              <span><strong>Fast Sultanpur &amp; Awadh Dispatch</strong> — Free above ₹499</span>
+              <span><strong>Fast Sultanpur &amp; Awadh Dispatch</strong> — Free delivery across India</span>
             </div>
             <div className="flex items-center gap-3">
               <Sparkles className="w-5 h-5 text-[#C56B1F] shrink-0" />

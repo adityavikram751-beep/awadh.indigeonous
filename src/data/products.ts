@@ -33,7 +33,7 @@ export const products: Product[] = [
       "Dry immediately after washing to preserve the golden antique sheen."
     ],
     purityNote: "100% solid food-grade lead-free brass. Zero synthetic gold spray coating.",
-    shippingNote: "Ships within 24 hrs from Vinoba Puri, Sultanpur desk. Free delivery above ₹499.",
+    shippingNote: "Ships within 24 hrs from Vinoba Puri, Sultanpur desk. Free delivery across Awadh & India.",
     variants: [
       { id: "thali-10", label: "Standard (10 inch)", price: 1499, mrp: 2199, inStock: true },
       { id: "thali-12", label: "Grand Festive (12 inch)", price: 1999, mrp: 2899, inStock: true }
@@ -131,7 +131,7 @@ export const products: Product[] = [
       "Keep on a heat-safe surface away from curtains in a well-ventilated prayer room."
     ],
     purityNote: "0% charcoal, 0% synthetic phthalates, 100% recycled floral petals & pure resins.",
-    shippingNote: "Ships within 24 hrs. Free delivery on orders above ₹499.",
+    shippingNote: "Ships within 24 hrs. Free delivery across Awadh & India.",
     variants: [
       { id: "dhoop-combo", label: "Combo Box (80 units)", price: 399, mrp: 549, inStock: true },
       { id: "dhoop-family", label: "Family Refill Pack (160 units)", price: 699, mrp: 999, inStock: true }

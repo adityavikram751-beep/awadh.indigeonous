@@ -28,7 +28,7 @@ export default function ShopPage() {
           <div className="mt-8 flex flex-wrap gap-6 text-xs sm:text-sm text-[#4E3F34]">
             <span className="inline-flex items-center gap-2 font-medium">
               <Truck className="w-4 h-4 text-[#9B2C25]" />
-              Free shipping above ₹499
+              Free shipping across Awadh &amp; India
             </span>
             <span className="inline-flex items-center gap-2 font-medium">
               <Sparkles className="w-4 h-4 text-[#C56B1F]" />

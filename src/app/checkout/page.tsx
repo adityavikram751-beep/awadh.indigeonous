@@ -27,7 +27,7 @@ function CheckoutContent() {
   }, [isBuyNowMode, buyNowItem, cart]);
 
   const subtotal = items.reduce((s, i) => s + i.price * i.quantity, 0);
-  const shipping = subtotal >= 499 || subtotal === 0 ? 0 : 59;
+  const shipping = 0;
 
   const [promoInput, setPromoInput] = useState("");
   const [promoApplied, setPromoApplied] = useState(false);

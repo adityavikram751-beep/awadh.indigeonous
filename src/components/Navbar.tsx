@@ -38,22 +38,43 @@ export function Navbar() {
     return pathname.startsWith(href);
   };
 
-  return (
-    <>
-      {/* Subtle heritage announcement bar */}
-      <div className="bg-[#231A14] text-[#F3ECE1] text-[11px] sm:text-xs tracking-wide py-2 px-4 text-center">
+  const tickerItems = (
+    <div className="flex items-center gap-8 sm:gap-12 pr-8 sm:pr-12 whitespace-nowrap">
+      <span>
         <span className="font-deva text-[#E7D5AD] mr-2">॥ जय श्री राम ॥</span>
-        <span className="opacity-90">
-          Free shipping on Pooja Samagri orders above ₹499 across Awadh &amp; India • Use code{" "}
-          <strong className="text-[#E7D5AD] font-semibold">AWADH10</strong>
-        </span>
+        Free shipping on all Pooja Samagri orders across Awadh &amp; India
+      </span>
+      <span className="text-[#E7D5AD]">•</span>
+      <span>
+        Use code <strong className="text-[#E7D5AD] font-semibold">AWADH10</strong> for 10% off your order
+      </span>
+      <span className="text-[#E7D5AD]">•</span>
+      <span>
+        <span className="font-deva text-[#E7D5AD] mr-2">॥ अवध ॥</span>
+        Vinoba Puri, Sultanpur, UP • Call{" "}
+        <a href="tel:+918175022207" className="text-[#E7D5AD] font-semibold hover:underline">
+          +91 81750 22207
+        </a>
+      </span>
+      <span className="text-[#E7D5AD]">•</span>
+    </div>
+  );
+
+  return (
+    <div className="fixed top-0 left-0 right-0 z-40">
+      {/* Fixed continuous scrolling announcement bar */}
+      <div className="bg-[#231A14] text-[#F3ECE1] text-[11px] sm:text-xs tracking-wide h-8 sm:h-9 flex items-center overflow-hidden border-b border-[#3A2C23]">
+        <div className="animate-marquee">
+          {tickerItems}
+          {tickerItems}
+        </div>
       </div>
 
       <header
-        className={`sticky top-0 z-40 transition-all duration-300 border-b ${
+        className={`transition-all duration-300 border-b ${
           scrolled
-            ? "bg-[#FAF6F0]/95 backdrop-blur-md border-[#DFD2BE] shadow-[0_4px_20px_-8px_rgba(35,26,20,0.12)]"
-            : "bg-[#FAF6F0]/92 backdrop-blur-sm border-[#E8DCCB]"
+            ? "bg-[#FAF6F0]/98 backdrop-blur-md border-[#DFD2BE] shadow-[0_6px_24px_-8px_rgba(35,26,20,0.16)]"
+            : "bg-[#FAF6F0]/95 backdrop-blur-sm border-[#E8DCCB]"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
@@ -145,6 +166,6 @@ export function Navbar() {
           </div>
         )}
       </header>
-    </>
+    </div>
   );
 }

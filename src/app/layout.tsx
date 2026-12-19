@@ -35,7 +35,7 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col bg-[#FAF6F0] text-[#231A14]">
         <StoreProvider>
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 pt-[96px] sm:pt-[116px]">{children}</main>
           <Footer />
           <CartDrawer />
           <ToastContainer />

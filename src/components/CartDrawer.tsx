@@ -6,8 +6,6 @@ import { X, Minus, Plus, Trash2, ShoppingBag, ArrowRight, ShieldCheck } from "lu
 import { useStore } from "@/context/StoreContext";
 import { formatINR } from "@/lib/format";
 
-const FREE_SHIPPING_THRESHOLD = 499;
-
 export function CartDrawer() {
   const {
     cart,
@@ -21,9 +19,6 @@ export function CartDrawer() {
   } = useStore();
 
   if (!cartOpen) return null;
-
-  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
-  const progress = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Shopping Bag">
@@ -57,19 +52,9 @@ export function CartDrawer() {
         {/* Free shipping indicator */}
         {cart.length > 0 && (
           <div className="px-6 py-3 bg-[#F6E7D4]/65 border-b border-[#E8DCCB]">
-            <p className="text-xs text-[#4E3F34] mb-1.5 font-medium">
-              {remaining > 0 ? (
-                <>Add <strong className="text-[#9B2C25]">{formatINR(remaining)}</strong> more for free sacred delivery across Awadh &amp; India.</>
-              ) : (
-                <span className="text-[#2F523A]">You unlocked <strong>FREE insured delivery</strong> on this order.</span>
-              )}
+            <p className="text-xs text-[#2F523A] font-medium">
+              <strong>FREE insured delivery</strong> across Awadh &amp; India on this order.
             </p>
-            <div className="w-full h-1.5 rounded-full bg-[#E5D8C5] overflow-hidden">
-              <div
-                className="h-full rounded-full bg-[#C56B1F] transition-all duration-300"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
           </div>
         )}
 
