@@ -10,7 +10,11 @@ import {
   Truck,
   HeartHandshake,
   Quote,
+  Play,
+  Radio,
+  ExternalLink,
 } from "lucide-react";
+import { HeroCarousel } from "@/components/HeroCarousel";
 import { HomeTemplesSection } from "@/components/HomeTemplesSection";
 import { EventCard } from "@/components/EventCard";
 import { ProductCard } from "@/components/ProductCard";
@@ -19,80 +23,18 @@ import { NewsletterBanner } from "@/components/NewsletterBanner";
 import { events } from "@/data/events";
 import { products } from "@/data/products";
 import { blogPosts } from "@/data/blogs";
+import { sacredVideos } from "@/data/videos";
 
 export default function HomePage() {
   const featuredEvents = events.slice(0, 3);
   const featuredProducts = products.slice(0, 4);
   const featuredBlogs = blogPosts.slice(0, 3);
+  const previewVideos = sacredVideos.slice(0, 3);
 
   return (
     <div className="bg-[#FAF6F0]">
-      {/* GRAND HERO SECTION */}
-      <section className="relative min-h-[78vh] sm:min-h-[84vh] flex items-center overflow-hidden bg-[#1E1611]">
-        <img
-          src="/images/hero-ayodhya.jpg"
-          alt="Golden sunrise over a carved Nagara temple and Saryu river ghats lined with glowing diyas in Awadh"
-          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
-        />
-        {/* Warm editorial gradient scrim */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1E1611]/90 via-[#1E1611]/62 to-[#1E1611]/25" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1E1611]/75 via-transparent to-[#1E1611]/30" />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 w-full">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#FAF6F0]/12 backdrop-blur-md border border-[#E7D5AD]/35 text-[#E7D5AD] text-xs font-medium tracking-wider uppercase mb-6">
-              <span className="font-deva text-sm normal-case tracking-normal text-[#F6E7D4]">
-                ॥ अवध ॥
-              </span>
-              <span className="w-1 h-1 rounded-full bg-[#E7D5AD]" />
-              <span>Sultanpur • Ayodhya • Lucknow</span>
-            </div>
-
-            <h1 className="font-serif text-5xl sm:text-6xl lg:text-[72px] font-semibold text-[#FAF6F0] leading-[1.03] tracking-tight">
-              Sacred Heritage of{" "}
-              <span className="text-[#E7D5AD] italic font-normal">Awadh</span>,{" "}
-              Brought Home.
-            </h1>
-
-            <p className="mt-6 text-base sm:text-lg text-[#EAE0D2] leading-relaxed max-w-xl">
-              Discover the timeless temples of Shri Ram’s land, join community aartis and
-              utsavs across Awadh, and bring home pure, artisan-crafted pooja samagri.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <a
-                href="#temples"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#C56B1F] hover:bg-[#AE5B16] text-white text-sm font-semibold tracking-wide transition-colors shadow-lg"
-              >
-                Explore Famous Temples
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <Link
-                href="/shop"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FAF6F0]/12 hover:bg-[#FAF6F0]/22 backdrop-blur-md border border-[#FAF6F0]/40 text-[#FAF6F0] text-sm font-semibold tracking-wide transition-colors"
-              >
-                Shop Pooja Samagri
-              </Link>
-            </div>
-
-            {/* Subtle Stats Row */}
-            <div className="mt-12 pt-8 border-t border-[#FAF6F0]/20 grid grid-cols-3 gap-6 max-w-lg">
-              <div>
-                <p className="font-serif text-3xl sm:text-4xl font-semibold text-[#E7D5AD]">9+</p>
-                <p className="text-xs text-[#DFD2BE] mt-0.5 tracking-wide">Sacred Temples</p>
-              </div>
-              <div>
-                <p className="font-serif text-3xl sm:text-4xl font-semibold text-[#E7D5AD]">120+</p>
-                <p className="text-xs text-[#DFD2BE] mt-0.5 tracking-wide">Awadh Artisans</p>
-              </div>
-              <div>
-                <p className="font-serif text-3xl sm:text-4xl font-semibold text-[#E7D5AD]">100%</p>
-                <p className="text-xs text-[#DFD2BE] mt-0.5 tracking-wide">Pure Samagri</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* SLIDING HERO BANNER CAROUSEL */}
+      <HeroCarousel />
 
       {/* DAILY AWADH SPIRITUAL GUIDE STRIP */}
       <section className="bg-[#F3ECE1] border-b border-[#E5D8C5]">
@@ -213,6 +155,134 @@ export default function HomePage() {
                   />
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* LIVE DARSHAN & DEVOTIONAL VIDEOS SECTION */}
+      <section className="bg-[#1E1611] text-[#FAF6F0] border-y border-[#3A2C23] py-20 sm:py-24 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10 heritage-pattern pointer-events-none" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/90 text-white text-[11px] font-bold tracking-wider uppercase mb-3">
+                <Radio className="w-3.5 h-3.5 animate-pulse" />
+                Live Darshan &amp; Sacred Videos
+              </div>
+              <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-[1.08]">
+                Daily Darshan, Aarti &amp; Bhajans
+              </h2>
+              <p className="text-sm sm:text-base text-[#D9CBB7] mt-3 leading-relaxed">
+                Watch official Shri Ram Lalla Ayodhya broadcasts live, Saryu Ghat evening aarti,
+                Hanuman Chalisa, Ram Stuti, and Maha Mrityunjaya chants from home.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <a
+                href="https://www.youtube.com/@DoordarshanNational/streams"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-colors"
+              >
+                Live Ayodhya Stream
+                <ExternalLink className="w-4 h-4" />
+              </a>
+              <Link
+                href="/live"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[#E7D5AD]/50 text-[#FAF6F0] hover:bg-[#FAF6F0]/10 text-sm font-semibold transition-colors"
+              >
+                Open Video Theater
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {previewVideos.map((vid) => (
+              <Link
+                key={vid.id}
+                href="/live"
+                className="group rounded-2xl overflow-hidden bg-[#2A2019] border border-[#3E3026] hover:border-[#E7D5AD]/60 transition-all duration-300"
+              >
+                <div className="relative aspect-video overflow-hidden">
+                  <img
+                    src={vid.thumbnail}
+                    alt={vid.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-[#1E1611]/35 group-hover:bg-[#1E1611]/50 flex items-center justify-center transition-colors">
+                    <div className="w-12 h-12 rounded-full bg-[#C56B1F] text-white flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
+                      <Play className="w-5 h-5 fill-white ml-0.5" />
+                    </div>
+                  </div>
+                  <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#1E1611]/85 text-[#FAF6F0] text-[11px]">
+                    {vid.duration}
+                  </span>
+                </div>
+                <div className="p-5">
+                  <p className="font-deva text-xs text-[#E7D5AD] mb-1">{vid.hindiTitle}</p>
+                  <h3 className="font-serif text-xl font-semibold text-[#FAF6F0] group-hover:text-[#E7D5AD] transition-colors">
+                    {vid.title}
+                  </h3>
+                  <p className="text-xs text-[#C9B8A3] mt-1">{vid.artist}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SACRED DAILY CHAUPAI & FESTIVAL CALENDAR */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Sacred Verse */}
+          <div className="lg:col-span-5 rounded-3xl bg-[#F3ECE1] border border-[#E5D8C5] p-8 sm:p-10 flex flex-col justify-center">
+            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#9B2C25] mb-3">
+              आज का पावन विचार • Daily Verse
+            </p>
+            <p className="font-deva text-2xl sm:text-3xl text-[#231A14] leading-relaxed font-medium">
+              “परहित सरिस धर्म नहिं भाई।<br />पर पीड़ा सम नहिं अधमाई॥”
+            </p>
+            <p className="font-serif text-lg italic text-[#614F42] mt-4 leading-relaxed">
+              There is no dharma greater than serving the wellbeing of others, and no harm
+              deeper than causing pain to another soul.
+            </p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#9B2C25] mt-5 pt-4 border-t border-[#DFD2BE]">
+              — Goswami Tulsidas • Shri Ramcharitmanas
+            </p>
+          </div>
+
+          {/* Annual Awadh Festival Calendar */}
+          <div className="lg:col-span-7 rounded-3xl bg-white border border-[#E5D8C5] p-8 sm:p-10">
+            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#9B2C25] mb-2">
+              वार्षिक पर्व पंचांग • Sacred Calendar
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#231A14] mb-6">
+              Key Festivals Celebrated Across Awadh
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {[
+                { name: "Makar Sankranti Snan", place: "Sitakund & Saryu", month: "January" },
+                { name: "Mahashivratri Kanwar", place: "Lodheshwar Mahadev", month: "Feb / March" },
+                { name: "Shri Ram Navami", place: "Ayodhya Dham", month: "March / April" },
+                { name: "Hanuman Jayanti & Bada Mangal", place: "Hanuman Garhi & Lucknow", month: "April – June" },
+                { name: "Shardiya Navratri", place: "Chandrika Devi & Devkali", month: "Oct / Nov" },
+                { name: "Deepotsav & Kartik Purnima", place: "Ayodhya & Sultanpur", month: "Nov" },
+              ].map((fest) => (
+                <div
+                  key={fest.name}
+                  className="p-4 rounded-xl bg-[#FAF6F0] border border-[#E5D8C5] flex items-center justify-between gap-3"
+                >
+                  <div>
+                    <p className="text-sm font-semibold text-[#231A14]">{fest.name}</p>
+                    <p className="text-xs text-[#766253] mt-0.5">{fest.place}</p>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-[#F6E7D4] text-[#9B2C25] text-[11px] font-semibold whitespace-nowrap">
+                    {fest.month}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
         </div>

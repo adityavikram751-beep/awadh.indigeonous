@@ -38,6 +38,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm text-[#C9B8A3]">
               <li><Link href="/" className="hover:text-[#FAF6F0] transition-colors">Home</Link></li>
               <li><Link href="/temples" className="hover:text-[#FAF6F0] transition-colors">Sacred Temples</Link></li>
+              <li><Link href="/live" className="hover:text-[#FAF6F0] transition-colors">Live Darshan &amp; Videos</Link></li>
               <li><Link href="/events" className="hover:text-[#FAF6F0] transition-colors">Events &amp; Utsav</Link></li>
               <li><Link href="/blog" className="hover:text-[#FAF6F0] transition-colors">Blog &amp; Journal</Link></li>
               <li><Link href="/shop" className="hover:text-[#FAF6F0] transition-colors">Pooja Shop</Link></li>

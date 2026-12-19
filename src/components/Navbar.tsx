@@ -10,9 +10,10 @@ import { useStore } from "@/context/StoreContext";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/temples", label: "Temples" },
+  { href: "/live", label: "Live Darshan", isLive: true },
   { href: "/events", label: "Events" },
   { href: "/blog", label: "Blog" },
-  { href: "/shop", label: "Pooja Shop" },
+  { href: "/shop", label: "Shop" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -71,17 +72,23 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-7" aria-label="Main navigation">
+          <nav className="hidden lg:flex items-center gap-6" aria-label="Main navigation">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative text-[13.5px] font-medium tracking-wide transition-colors py-1 ${
+                  className={`relative inline-flex items-center gap-1.5 text-[13.5px] font-medium tracking-wide transition-colors py-1 whitespace-nowrap ${
                     active ? "text-[#9B2C25]" : "text-[#4E3F34] hover:text-[#231A14]"
                   }`}
                 >
+                  {link.isLive && (
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600" />
+                    </span>
+                  )}
                   {link.label}
                   {active && (
                     <span className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#9B2C25] rounded-full" />
@@ -127,12 +134,15 @@ export function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`px-3 py-2.5 rounded-lg text-base font-medium transition-colors ${
+                    className={`px-3 py-2.5 rounded-lg text-base font-medium transition-colors flex items-center gap-2 ${
                       active
                         ? "bg-[#F3ECE1] text-[#9B2C25]"
                         : "text-[#4E3F34] hover:bg-[#F3ECE1]/60 hover:text-[#231A14]"
                     }`}
                   >
+                    {link.isLive && (
+                      <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+                    )}
                     {link.label}
                   </Link>
                 );
